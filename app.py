@@ -1,14 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
 import os
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
-import os
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
 
 # --- Page Config ---
 st.set_page_config(
@@ -106,22 +99,8 @@ elif page == "Nowcasters":
     st.header("Introduction")
 
     # Load the saved data (adjust path if needed)
-<<<<<<< HEAD
-<<<<<<< HEAD
-    df = pd.read_csv(
-        r'/Users/Adi/Desktop/BADD Projects/Nowcaster/A.csv',
-        parse_dates=[0],
-        index_col=0
-    )
-
-=======
     df = pd.read_csv("data/A.csv", parse_dates=[0], index_col=0)
     
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
-    df = pd.read_csv("data/A.csv", parse_dates=[0], index_col=0)
-    
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
     # --- Plotly Chart (First Attempt) ---
     fig = go.Figure()
     fig.add_trace(go.Scatter(
@@ -188,15 +167,7 @@ elif page == "Nowcasters":
         Indicators used (all from ALFRED):  
 
         - 🏭 PPI (PPIACO).  
-        - 🌍 Import Prices (IR).  
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        - 🛒 CPI (CPIAUCNS).  
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
-        - 🛒 CPI (CPIAUCNS).  
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
+        - 🌍 Import Prices (IR).   
         - 💳 PCE Durables (NA000346Q) and Nondurables (NA000348Q).  
         - 🛢️ Oil Prices (MCOILWTICO).  
         - 😀 Consumer Sentiment (UMCSENT).  
@@ -219,37 +190,14 @@ elif page == "Nowcasters":
     # --- Math Explanation ---
     st.subheader("The Math Behind It (Optional Deep Dive)")
     with st.expander("Click to expand the mathematical explanation"):
-<<<<<<< HEAD
-<<<<<<< HEAD
 
         # Small helper for symbol–description rows
-=======
-=======
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-        # Section 1: State-Space Model
-        st.markdown('<div class="math-header">1. State-Space Formulation</div>', unsafe_allow_html=True)
-        st.write(r"We assume there is an unobserved *inflation pressure* factor $f_t$ that drives observed indicators.")
-
-        st.markdown('<div class="math-subheader">State (transition) equation:</div>', unsafe_allow_html=True)
-        st.latex(r"f_t = \phi f_{t-1} + \eta_t, \quad \eta_t \sim N(0, Q)")
-
-        st.markdown('<div class="math-subheader">Measurement equation:</div>', unsafe_allow_html=True)
-        st.latex(r"x_t = \Lambda f_t + \epsilon_t, \quad \epsilon_t \sim N(0, R)")
-
-        # Definitions as symbol-description rows (no inline LaTeX inside HTML)
-        st.markdown('<div class="math-subheader">Definitions</div>', unsafe_allow_html=True)
-<<<<<<< HEAD
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
         def def_row(symbol_tex: str, text: str):
             c1, c2 = st.columns([1, 6])
             with c1:
                 st.latex(symbol_tex)
             with c2:
                 st.markdown(text)
-<<<<<<< HEAD
-<<<<<<< HEAD
     
         # ================================
         # 1. DATA & NOTATION
@@ -258,14 +206,14 @@ elif page == "Nowcasters":
     
         st.markdown(
             r"""
-            We work with **monthly macroeconomic indicators** such as PPI, import prices, 
+            We work with **monthly macroeconomic indicators** such as PPI, import prices, CPI, 
             consumption measures, oil prices, and sentiment indices.  
     
             Time is indexed by  
             - $t = 1, 2, \ldots, T$ (months),  
     
             and we have  
-            - $N$ indicators (e.g. PPI, imports, PCE durables, PCE nondurables, oil, sentiment).
+            - $N$ indicators (e.g. PPI, imports, CPI, PCE durables, PCE nondurables, oil, sentiment).
             """,
             unsafe_allow_html=True,
         )
@@ -486,45 +434,6 @@ elif page == "Nowcasters":
     
         st.latex(r"\hat f_{1|1},\ \hat f_{2|2},\ \ldots,\ \hat f_{T|T}")
 
-=======
-=======
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-
-        def_row(r"f_t", "latent (unobserved) inflation pressure")
-        def_row(r"x_t", "vector of standardised indicators (PPI, imports, oil, sentiment, etc.)")
-        def_row(r"\Lambda", "loadings linking the factor to each observable series")
-        def_row(r"\eta_t,\ \epsilon_t", "shocks (process & measurement noise)")
-
-        # Section 2: Kalman Filtering
-        st.markdown('<div class="math-header">2. Kalman Filtering</div>', unsafe_allow_html=True)
-        st.write(r"Since $f_t$ is unobserved, we estimate it recursively:")
-
-        st.markdown('<div class="math-subheader">Prediction step</div>', unsafe_allow_html=True)
-        st.latex(r"\hat f_{t|t-1} = \phi \hat f_{t-1|t-1}, \quad P_{t|t-1} = \phi P_{t-1|t-1}\phi' + Q")
-
-        st.markdown('<div class="math-subheader">Update step (with new data $x_t$)</div>', unsafe_allow_html=True)
-        st.latex(r"K_t = P_{t|t-1} \Lambda' (\Lambda P_{t|t-1} \Lambda' + R)^{-1}")
-        st.latex(r"\hat f_{t|t} = \hat f_{t|t-1} + K_t (x_t - \Lambda \hat f_{t|t-1})")
-        st.latex(r"P_{t|t} = (I - K_t \Lambda) P_{t|t-1}")
-
-        st.write(r"The Kalman gain $K_t$ tells us how much weight to put on new data vs the prior estimate.")
-
-        # Section 3: Why This Matters
-        st.markdown('<div class="math-header">3. Why This Matters for Nowcasting</div>', unsafe_allow_html=True)
-        st.markdown(
-            """
-            - The **latent factor** smooths out noise across many indicators.  
-            - The **Kalman filter** ensures updates happen immediately when new data is released.  
-            - The model is **transparent**: we can see which inputs load most heavily on the factor.  
-            """,
-            unsafe_allow_html=False
-        )
-        st.write(r"In practice, the red line (“Nowcaster”) is just the sequence of $\hat f_{t|t}$ values, our best real-time estimate of inflation pressure.")
-<<<<<<< HEAD
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-
 
     st.subheader("The Output:")
     st.markdown(
@@ -540,21 +449,8 @@ elif page == "Nowcasters":
     # --- Results and evaluation (rest of your original code) ---
     st.header("My Results")
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-    df_flipped = pd.read_csv(
-        r'/Users/Adi/Desktop/BADD Projects/Nowcaster/B.csv',
-        parse_dates=[0],
-        index_col=0
-    )
-=======
     df_flipped = pd.read_csv("data/B.csv", parse_dates=[0], index_col=0)
     
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
-    df_flipped = pd.read_csv("data/B.csv", parse_dates=[0], index_col=0)
-    
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
     fig2 = go.Figure()
     fig2.add_trace(go.Scatter(
         x=df_flipped.index, y=df_flipped["Nowcaster"],
@@ -597,21 +493,8 @@ elif page == "Nowcasters":
     )
 
     # --- Flipped Attempt ---
-<<<<<<< HEAD
-<<<<<<< HEAD
-    df_attempt = pd.read_csv(
-        r'/Users/Adi/Desktop/BADD Projects/Nowcaster/A.csv',
-        parse_dates=[0],
-        index_col=0
-    )
-=======
     df_attempt = pd.read_csv("data/A.csv", parse_dates=[0], index_col=0)
     
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
-=======
-    df_attempt = pd.read_csv("data/A.csv", parse_dates=[0], index_col=0)
-    
->>>>>>> 0f8e4977236812cfd6d56aef30745c4613851e5f
     fig1 = go.Figure()
     fig1.add_trace(go.Scatter(
         x=df_attempt.index, y=df_attempt["Nowcaster"],
